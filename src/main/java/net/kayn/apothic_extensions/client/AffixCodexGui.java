@@ -14,6 +14,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -26,7 +29,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AffixCodexGui implements Renderable, GuiEventListener {
+public class AffixCodexGui implements Renderable, GuiEventListener, NarratableEntry {
 
     public static final ResourceLocation TEX = new ResourceLocation("apothic_extensions", "textures/gui/affix_codex_bg.png");
 
@@ -56,7 +59,7 @@ public class AffixCodexGui implements Renderable, GuiEventListener {
     private static String savedCategoryName = null;
     private static String savedRarityId = null;
 
-    private final ReforgingScreen parent;
+    private final AbstractContainerScreen<?> parent;
     private final Font font;
     public final ImageButton toggleBtn;
 
@@ -85,15 +88,20 @@ public class AffixCodexGui implements Renderable, GuiEventListener {
         return topPos + CONTENT_Y + 1;
     }
 
-    public AffixCodexGui(ReforgingScreen parent) {
+    public AffixCodexGui(AbstractContainerScreen<?> parent) {
         this.parent = parent;
         this.font = Minecraft.getInstance().font;
         recomputePos();
 
-        this.toggleBtn = new ImageButton(parent.getGuiLeft() + ApothicExtensionsConfig.CODEX_BUTTON_X.get(), parent.getGuiTop() + ApothicExtensionsConfig.CODEX_BUTTON_Y.get(), 10, 10, 200, 0, 10, TEX, 256, 256, btn -> this.toggleVisibility(), Component.translatable("apothic_extensions.gui.show_codex")) {
+        this.toggleBtn = new ImageButton(
+                parent.getGuiLeft() + ApothicExtensionsConfig.CODEX_BUTTON_X.get(),
+                parent.getGuiTop() + ApothicExtensionsConfig.CODEX_BUTTON_Y.get(),
+                10, 10, 200, 0, 10, TEX, 256, 256,
+                btn -> this.toggleVisibility(),
+                Component.translatable("apothic_extensions.gui.show_codex")
+        ) {
             @Override
-            public void setFocused(boolean f) {
-            }
+            public void setFocused(boolean f) {}
         };
 
         this.rarities = RarityRegistry.INSTANCE.getOrderedRarities().stream()
@@ -170,6 +178,15 @@ public class AffixCodexGui implements Renderable, GuiEventListener {
 
     public boolean isOpen() {
         return open;
+    }
+
+    @Override
+    public NarratableEntry.NarrationPriority narrationPriority() {
+        return NarratableEntry.NarrationPriority.NONE;
+    }
+
+    @Override
+    public void updateNarration(NarrationElementOutput output) {
     }
 
     @Override
