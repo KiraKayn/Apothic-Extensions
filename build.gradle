@@ -132,8 +132,8 @@ dependencies {
     runtimeOnly fg.deobf("io.redspace:irons_spellbooks:${irons_spells_version}")
     implementation fg.deobf("curse.maven:fallen-gems-affixes-1286177:7785848")
     runtimeOnly fg.deobf("curse.maven:apotheotic-additions-924640:6393313")
-    runtimeOnly fg.deobf("curse.maven:esoteric-reforging-forge-1150370:5989440")
-    runtimeOnly fg.deobf("curse.maven:ancient-reforging-985468:5527109")
+    implementation fg.deobf("curse.maven:esoteric-reforging-forge-1150370:5989440")
+    implementation fg.deobf("curse.maven:ancient-reforging-985468:5527109")
     implementation fg.deobf("curse.maven:jade-324717:${jade_file_id}")
 
     // Libs
