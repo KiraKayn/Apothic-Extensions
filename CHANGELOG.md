@@ -1,3 +1,7 @@
+# 1.0.3
+- Rewrote Logic Completely, now doesn't use mixins
+- Fixed Ancient and Esoteric Reforging Compat
+
 # 1.0.2
 - Added Gui compat for Ancient and Esoteric Reforging
 
