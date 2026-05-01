@@ -18,23 +18,28 @@ import java.util.List;
 @Mixin(value = AttributesGui.class, remap = false)
 public class AttributesGuiSearchMixin {
 
-    @Shadow protected int leftPos;
-    @Shadow @org.spongepowered.asm.mixin.Final protected net.minecraft.client.gui.screens.inventory.InventoryScreen parent;
-    @Shadow protected int topPos;
-    @Shadow protected boolean open;
-    @Shadow protected List<AttributeInstance> data;
+    @Shadow
+    protected int leftPos;
+    @Shadow
+    @org.spongepowered.asm.mixin.Final
+    protected net.minecraft.client.gui.screens.inventory.InventoryScreen parent;
+    @Shadow
+    protected int topPos;
+    @Shadow
+    protected boolean open;
+    @Shadow
+    protected List<AttributeInstance> data;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void apothext$init(InventoryScreen parent, CallbackInfo ci) {
-        AttributesGuiHooks.init((AttributesGui)(Object)this, parent, leftPos, topPos);
+        AttributesGuiHooks.init((AttributesGui) (Object) this, parent, leftPos, topPos);
     }
 
     @Inject(method = "toggleVisibility", at = @At("HEAD"))
     private void apothext$closeCodexWhenOpening(CallbackInfo ci) {
         if (!open) {
             for (var child : new java.util.ArrayList<>(parent.children())) {
-                if (child instanceof net.kayn.apothic_extensions.client.AffixCodexGui codex
-                        && net.kayn.apothic_extensions.client.AffixCodexGui.wasOpen) {
+                if (child instanceof net.kayn.apothic_extensions.client.AffixCodexGui codex && net.kayn.apothic_extensions.client.AffixCodexGui.wasOpen) {
                     codex.toggleVisibility();
                     break;
                 }
@@ -58,7 +63,7 @@ public class AttributesGuiSearchMixin {
         AttributesGuiHooks.render(gfx, mouseX, mouseY, partialTicks, open);
     }
 
-    @Inject(method = "mouseClicked", at = @At("RETURN"))
+    @Inject(method = "mouseClicked", at = @At("RETURN"), remap = true)
     private void apothext$mouseClicked(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
         AttributesGuiHooks.mouseClicked(mouseX, mouseY, button);
     }
