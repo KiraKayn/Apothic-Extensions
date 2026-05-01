@@ -1,3 +1,6 @@
+# 1.0.4
+- Fixed Search Bar not working
+
 # 1.0.3
 - Rewrote Logic Completely, now doesn't use mixins
 - Fixed Ancient and Esoteric Reforging Compat
