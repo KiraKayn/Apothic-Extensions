@@ -19,7 +19,7 @@ public abstract class InventoryScreenMixin<T extends AbstractContainerMenu> exte
         super(title);
     }
 
-    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true, remap = false)
     public void apothext$keyPressed(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
         EditBox nameBox = AttributesGuiHooks.nameBox;
         if (nameBox == null || !nameBox.visible || !nameBox.isFocused()) return;

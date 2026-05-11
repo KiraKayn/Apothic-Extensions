@@ -1,6 +1,6 @@
 package net.kayn.apothic_extensions.client;
 
-import dev.shadowsoffire.attributeslib.client.AttributesGui;
+import dev.shadowsoffire.apothic_attributes.client.AttributesGui;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
