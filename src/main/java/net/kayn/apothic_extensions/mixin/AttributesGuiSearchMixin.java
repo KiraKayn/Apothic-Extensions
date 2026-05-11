@@ -1,6 +1,6 @@
 package net.kayn.apothic_extensions.mixin;
 
-import dev.shadowsoffire.attributeslib.client.AttributesGui;
+import dev.shadowsoffire.apothic_attributes.client.AttributesGui;
 import net.kayn.apothic_extensions.client.AttributesGuiHooks;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -52,7 +52,7 @@ public class AttributesGuiSearchMixin {
         AttributesGuiHooks.toggleVisibility(open, leftPos, topPos);
     }
 
-    @Inject(method = "render", at = @At("RETURN"), remap = true)
+    @Inject(method = "render", at = @At("RETURN"), remap = false)
     private void apothext$render(GuiGraphics gfx, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         if (!open) return;
         if (AttributesGuiHooks.nameBox != null) {
@@ -63,7 +63,7 @@ public class AttributesGuiSearchMixin {
         AttributesGuiHooks.render(gfx, mouseX, mouseY, partialTicks, open);
     }
 
-    @Inject(method = "mouseClicked", at = @At("RETURN"), remap = true)
+    @Inject(method = "mouseClicked", at = @At("RETURN"), remap = false)
     private void apothext$mouseClicked(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
         AttributesGuiHooks.mouseClicked(mouseX, mouseY, button);
     }
@@ -73,6 +73,6 @@ public class AttributesGuiSearchMixin {
         if (AttributesGuiHooks.nameBox == null) return;
         String search = AttributesGuiHooks.nameBox.getValue().toLowerCase();
         if (search.isEmpty()) return;
-        data.removeIf(inst -> !I18n.get(inst.getAttribute().getDescriptionId()).toLowerCase().contains(search));
+        data.removeIf(inst -> !I18n.get(inst.getAttribute().value().getDescriptionId()).toLowerCase().contains(search));
     }
 }
